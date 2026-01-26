@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Fraud AI // Clarity & Precision</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --background: #FAFAFA;
+            --foreground: #0F172A;
+            --card: #FFFFFF;
+            --muted: #F1F5F9;
+            --muted-foreground: #64748B;
+            --accent: #0052FF;
+            --accent-secondary: #4D7CFF;
+            --border: #E2E8F0;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --accent-gradient: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.625;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        .display-font {
+            font-family: 'Calistoga', serif;
+            font-weight: 400;
+        }
+
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        /* Section Labels */
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(0, 82, 255, 0.05);
+            border: 1px solid rgba(0, 82, 255, 0.1);
+            border-radius: 9999px;
+            margin-bottom: 2rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .label-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+        }
+
+        /* Layout & Header */
+        header {
+            margin-bottom: 6rem;
+            text-align: left;
+            max-width: 700px;
+        }
+
+        header h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+        }
+
+        /* Stats Blocks */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--accent);
+        }
+
+        .stat-num {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+
+        .stat-desc {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Main Dashboard Surface */
+        .dashboard-surface {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            padding: 3rem;
+        }
+
+        /* Form Elements */
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            background: var(--muted);
+            border: 1px solid transparent;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.2s;
+            margin-bottom: 1.5rem;
+            resize: none;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--card);
+            box-shadow: 0 4px 12px rgba(0, 82, 255, 0.08);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 14px rgba(0, 82, 255, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 82, 255, 0.35);
+        }
+
+        /* Chat UI */
+        #chat-window {
+            height: 400px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+            padding-right: 1rem;
+        }
+
+        .msg {
+            margin-bottom: 2rem;
+            font-size: 0.9375rem;
+        }
+
+        .msg-user {
+            color: var(--foreground);
+            font-weight: 600;
+        }
+
+        .msg-user::before {
+            content: "Query: ";
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+        }
+
+        .msg-bot {
+            background: var(--muted);
+            padding: 1.5rem;
+            border-radius: 0 1rem 1rem 1rem;
+            color: var(--foreground);
+            border-left: 4px solid var(--accent);
+        }
+
+        /* Results Display */
+        #result-display {
+            margin-top: 3rem;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            background: var(--foreground);
+            color: white;
+            display: none;
+        }
+
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            text-transform: uppercase;
+        }
+
+        /* Table */
+        .explorer-section {
+            margin-top: 6rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1.5rem;
+            color: var(--muted-foreground);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9375rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-surface {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 3rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="section-label">
+                <span class="pulse-dot"></span>
+                <span class="label-text">Model_V2 Active</span>
+            </div>
+            <h1>The truth behind the <span class="gradient-text">surface.</span></h1>
+            <p>Uncovering digital deception through structural linguistic analysis and high-fidelity fraud heuristics.
+            </p>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-desc">Authenticity Score</div>
+                <div class="stat-num" id="corrected-rating">--</div>
+                <div style="font-size: 0.8rem; color: var(--muted-foreground);">Original Avg: <span
+                        id="original-rating">0.0</span></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-desc">Synthetic Alerts</div>
+                <div class="stat-num" style="color: var(--accent);" id="fraud-count">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-desc">Genuine Data</div>
+                <div class="stat-num" id="genuine-count">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-desc">Packets Scanned</div>
+                <div class="stat-num" id="total-reviews">0</div>
+            </div>
+        </section>
+
+        <div class="dashboard-surface">
+            <section class="card">
+                <h2 style="font-size: 2.25rem; margin-bottom: 1rem;">Decryption</h2>
+                <p style="color: var(--muted-foreground); margin-bottom: 2rem;">Analyze an individual review fragment to
+                    assess structural integrity.</p>
+
+                <textarea id="review-input" placeholder="Enter review text for investigation..."></textarea>
+                <button class="btn-primary" onclick="analyzeReview()">Assess Authenticity</button>
+
+                <div id="result-display">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <span id="res-category"
+                            style="font-family: 'JetBrains Mono', monospace; opacity: 0.7;">ASSESSING...</span>
+                        <span id="res-badge" class="badge">PENDING</span>
+                    </div>
+                    <div id="confidence-bar-container"
+                        style="height: 4px; background: rgba(255,255,255,0.1); width: 100%; margin-bottom: 1.5rem;">
+                        <div id="confidence-bar"
+                            style="height: 100%; background: #FFF; width: 0%; transition: width 1s;"></div>
+                    </div>
+                    <p id="res-text" style="font-size: 0.875rem; opacity: 0.8; line-height: 1.6;"></p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 style="font-size: 2.25rem; margin-bottom: 1.5rem;">Insights</h2>
+                <div id="chat-window">
+                    <div class="msg-bot" style="font-size: 0.8rem;">Query the repository to extract verified
+                        intelligence.</div>
+                </div>
+                <div style="display: flex; gap: 0.75rem;">
+                    <input type="text" id="chat-input" placeholder="Ask about product trends..."
+                        style="flex: 1; border: 1px solid var(--border); padding: 0.75rem 1.25rem; border-radius: 0.75rem; outline: none; font-family: inherit;">
+                    <button class="btn-primary" style="padding: 0 1.5rem; border-radius: 0.75rem;"
+                        onclick="sendChat()">Ask</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="explorer-section">
+            <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Data <span class="gradient-text">Repository.</span></h2>
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <table class="explorer-table">
+                    <thead>
+                        <tr>
+                            <th>Classification</th>
+                            <th>Raw Fragment</th>
+                            <th>Val</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviews-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/api/dashboard-data');
+                const data = await response.json();
+
+                // Update stats safely
+                const totalEl = document.getElementById('total-reviews');
+                const genuineEl = document.getElementById('genuine-count');
+                const fraudEl = document.getElementById('fraud-count');
+                const correctedEl = document.getElementById('corrected-rating');
+                const originalEl = document.getElementById('original-rating');
+
+                if (totalEl) totalEl.innerText = data.stats.total;
+                if (genuineEl) genuineEl.innerText = data.stats.genuine;
+                if (fraudEl) fraudEl.innerText = data.stats.synthetic + data.stats.suspicious;
+                if (correctedEl) correctedEl.innerText = data.stats.corrected_avg_rating;
+                if (originalEl) originalEl.innerText = data.stats.original_avg_rating;
+
+                // Update table safely (first 50)
+                const tableBody = document.getElementById('reviews-table-body');
+                if (tableBody && data.reviews) {
+                    tableBody.innerHTML = '';
+                    data.reviews.slice(0, 50).forEach(rev => {
+                        const row = document.createElement('tr');
+                        const label = rev.pred_label || 'Unknown';
+                        const text = rev.text_ || '';
+                        const rating = rev.rating || '0';
+                        const labelColor = label === 'Genuine' ? 'var(--accent)' : (label === 'Fraudulent' ? '#ef4444' : '#f59e0b');
+
+                        row.innerHTML = `
+                            <td style="font-weight: 600; color: ${labelColor}">${label.toUpperCase()}</td>
+                            <td style="color: var(--muted-foreground);">${text.substring(0, 100)}...</td>
+                            <td style="font-weight: 700;">${rating}</td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                }
+            } catch (error) {
+                console.error("Error loading dashboard data:", error);
+            }
+        }
+
+        async function loadHistory() {
+            const resp = await fetch('/api/history');
+            const history = await resp.json();
+            const container = document.getElementById('history-container');
+            container.innerHTML = '';
+            history.forEach(item => {
+                const div = document.createElement('div');
+                div.style.padding = '0.5rem';
+                div.style.borderBottom = '1px solid var(--border)';
+                div.style.display = 'flex';
+                div.style.justifyContent = 'space-between';
+                const badgeClass = item.label === 'Genuine' ? 'badge-genuine' : (item.label === 'Fraudulent' ? 'badge-fraudulent' : 'badge-suspicious');
+                div.innerHTML = `
+                    <div style="font-size: 0.7rem; opacity: 0.6; overflow: hidden; text-overflow: ellipsis;">${item.text}</div>
+                    <span class="badge ${badgeClass}">${item.label}</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        async function analyzeReview() {
+            const text = document.getElementById('review-input').value;
+            if (!text) return;
+
+            const response = await fetch('/api/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: text, rating: 5.0 })
+            });
+            const result = await response.json();
+
+            // Display result
+            document.getElementById('result-display').style.display = 'block';
+            document.getElementById('res-category').innerText = result.category.toUpperCase();
+            document.getElementById('res-badge').innerText = result.label;
+
+            const confPercent = (result.confidence * 100).toFixed(1);
+            document.getElementById('confidence-bar').style.width = confPercent + '%';
+            document.getElementById('res-text').innerText = text;
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chat-input');
+            const query = input.value;
+            if (!query) return;
+
+            const chatWindow = document.getElementById('chat-window');
+            chatWindow.innerHTML += `<div class="msg msg-user">${query}</div>`;
+            input.value = '';
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                });
+                const data = await response.json();
+                chatWindow.innerHTML += `<div class="msg msg-bot">${data.response}</div>`;
+                chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // Initialize
+        loadDashboard();
+    </script>
+</body>
+
+</html>

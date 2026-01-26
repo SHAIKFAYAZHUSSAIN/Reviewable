@@ -1,0 +1,86 @@
+[
+    {
+        "category": "Synthetic (CG)",
+        "label": "Fraudulent",
+        "confidence": 0.564999024881737,
+        "synthetic_score": 0.564999024881737,
+        "is_incentivized": false,
+        "repetition_ratio": 0.0,
+        "caps_ratio": 0.0,
+        "has_url": false,
+        "text": "best at first. but worst in meanwhile"
+    },
+    {
+        "category": "Synthetic (CG)",
+        "label": "Fraudulent",
+        "confidence": 0.6656559979156704,
+        "synthetic_score": 0.6656559979156704,
+        "is_incentivized": false,
+        "repetition_ratio": 0.15384615384615385,
+        "caps_ratio": 0.0,
+        "has_url": false,
+        "text": "very nice pillow. first month it is good. but it is not now\n"
+    },
+    {
+        "category": "Genuine",
+        "label": "Genuine",
+        "confidence": 0.6019178529783276,
+        "synthetic_score": 0.39808214702167244,
+        "is_incentivized": false,
+        "repetition_ratio": 0.0,
+        "caps_ratio": 0.0,
+        "has_url": false,
+        "text": "i wanted a customized but they didnot give\n"
+    },
+    {
+        "category": "Genuine",
+        "label": "Genuine",
+        "confidence": 0.6446347537426025,
+        "synthetic_score": 0.3553652462573975,
+        "is_incentivized": false,
+        "repetition_ratio": 0.0,
+        "caps_ratio": 0.0,
+        "has_url": false,
+        "text": "waste of time"
+    },
+    {
+        "category": "Genuine",
+        "label": "Genuine",
+        "confidence": 0.6873768702483956,
+        "synthetic_score": 0.31262312975160444,
+        "is_incentivized": false,
+        "text": "worst product ever brought. But being useful"
+    },
+    {
+        "category": "Genuine",
+        "label": "Genuine",
+        "confidence": 0.619071570808114,
+        "synthetic_score": 0.38092842919188596,
+        "is_incentivized": false,
+        "text": "Waste of money!\n\nThe battery backup is too poor....I get only one day battery back....Really disappointed about the product...i have been using it for past 3 months and this is the condition now.\n"
+    },
+    {
+        "category": "Genuine",
+        "label": "Genuine",
+        "confidence": 0.619071570808114,
+        "synthetic_score": 0.38092842919188596,
+        "is_incentivized": false,
+        "text": "Waste of money!\n\nThe battery backup is too poor....I get only one day battery back....Really disappointed about the product...i have been using it for past 3 months and this is the condition now.\n"
+    },
+    {
+        "category": "Genuine",
+        "label": "Genuine",
+        "confidence": 0.862177011221401,
+        "synthetic_score": 0.137822988778599,
+        "is_incentivized": false,
+        "text": "\u2b50\u2b50\u2b50\u2b50\u2b50 Life-changing product! Better than expected!\n"
+    },
+    {
+        "category": "Genuine",
+        "label": "Genuine",
+        "confidence": 0.5616257903955,
+        "synthetic_score": 0.4383742096045,
+        "is_incentivized": false,
+        "text": "https://www.flipkart.com/cmf-nothing-watch-pro-2-1-32-amoled-auto-brightness-gesture-control-3d-warmup-guide-gps-smartwatch/p/itm550aa306027b9?pid=SMWHFYQBBTUK7EVX&lid=LSTSMWHFYQBBTUK7EVX9GZO4U&marketplace=FLIPKART&store=ajy%2Fbuh&srno=b_1_1&otracker=clp_omu_Stylish%2BSmartwatches_3_3.dealCard.OMU_electronics-republic-day-sale-dt-store_electronics-republic-day-sale-dt-store_WBDBA83TS9UA_2&otracker1=clp_omu_PINNED_neo%2Fmerchandising_Stylish%2BSmartwatches_NA_dealCard_cc_3_NA_view-all_2&fm=neo%2Fmerchandising&iid=en_d7mrPuH-GaYZ4mn0CP7KfxXNrD2fejFVrWmZyYLwsD-HEICFFOQd3Ms9zuDH3smL0Mh5WE0aNiXDQXAz8nuHLfUFjCTyOHoHZs-Z5_PS_w0%3D&ppt=clp&ppn=electronics-republic-day-sale-dt-store&ssid=d7kr6nd0dc0000001769412871628"
+    }
+]
